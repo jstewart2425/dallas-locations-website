@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGS Locations - Dallas Ft. Worth's Largest Location Database</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --text-dark: #333;
+            --text-light: #777;
+            --bg-light: #f8f9fa;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><text x="50%" y="50%" text-anchor="middle" font-size="24" fill="%23999">Hero Background Image</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        /* Location Cards */
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .location-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .location-card-content {
+            padding: 1.5rem;
+        }
+
+        .location-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-tile {
+            position: relative;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #ddd;
+        }
+
+        .category-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .category-tile:hover .category-overlay {
+            background: rgba(0,0,0,0.7);
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Statistics */
+        .stats-banner {
+            background: var(--bg-light);
+            padding: 3rem 0;
+            margin: 3rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            opacity: 0.8;
+        }
+
+        /* Search Page Styles */
+        .search-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .filter-panel {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .filter-section input[type="text"],
+        .filter-section select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-section label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            background: var(--bg-light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-color);
+            background: #f0f0f0;
+        }
+
+        .upload-area.dragging {
+            border-color: var(--accent-color);
+            background: #e8f4fd;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-panel {
+                order: -1;
+            }
+
+            nav {
+                padding: 1rem 2%;
+            }
+
+            section {
+                padding: 2rem 2%;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">SGS Locations</a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#search">Search Locations</a></li>
+                <li><a href="#library">Location Library</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showLoginModal()">Login</button>
+                <button class="btn btn-primary" onclick="showSignupModal()">Sign Up</button>
+            </div>
+            <button class="mobile-menu-toggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="main-content">
+        <!-- Homepage Content (default) -->
+        <div id="home-page" class="page-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Dallas Ft. Worth's Largest Location Database</h1>
+                    <p>Find the perfect location for your next production</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('search')">Search Locations</button>
+                        <button class="btn btn-secondary" onclick="showPropertyListingForm()">List Your Property</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Locations -->
+            <section>
+                <h2 class="section-title">Featured Locations</h2>
+                <div class="location-grid" id="featured-locations">
+                    <!-- Location cards will be dynamically generated -->
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="showPage('search')">View All Locations</button>
+                </div>
+            </section>
+
+            <!-- Browse by Category -->
+            <section>
+                <h2 class="section-title">Browse by Category</h2>
+                <div class="category-grid" id="category-grid">
+                    <!-- Categories will be dynamically generated -->
+                </div>
+            </section>
+
+            <!-- Client Logos -->
+            <section style="background: var(--bg-light);">
+                <h2 class="section-title">Trusted by Industry Leaders</h2>
+                <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem;">
+                    <div style="padding: 1rem;">Landman</div>
+                    <div style="padding: 1rem;">Madison</div>
+                    <div style="padding: 1rem;">Yellowstone</div>
+                    <div style="padding: 1rem;">Lioness</div>
+                </div>
+            </section>
+
+            <!-- Services Overview -->
+            <section>
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <div class="service-icon">📍</div>
+                        <h3>Location Scouting</h3>
+                        <p>Professional scouting services to find the perfect location for your production</p>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">📋</div>
+                        <h3>Permitting Services</h3>
+                        <p>Expert assistance navigating the permitting process</p>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">📸</div>
+                        <h3>Location Photography</h3>
+                        <p>High-quality photography services for your locations</p>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Banner -->
+            <section class="stats-banner">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>20+</h3>
+                        <p>Years Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>65+</h3>
+                        <p>Locations</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Client Satisfaction</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>DFW</h3>
+                        <p>Full Coverage</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dual CTA Section -->
+            <section style="background: var(--bg-light);">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 800px; margin: 0 auto;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3>Property Owners</h3>
+                        <p>Earn income from your property by listing it in our database</p>
+                        <button class="btn btn-primary" onclick="showPropertyListingForm()">List Your Location</button>
+                    </div>
+                    <div style="text-align: center; padding: 2rem;">
+                        <h3>Production Teams</h3>
+                        <p>Find the perfect location for your next project</p>
+                        <button class="btn btn-primary" onclick="showPage('search')">Start Your Search</button>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <h3>Call us: (555) 555-5555</h3>
+                </div>
+            </section>
+        </div>
+
+        <!-- Search Page Content -->
+        <div id="search-page" class="page-content" style="display: none;">
+            <section>
+                <h1 class="section-title">Search Production & Filming Locations</h1>
+                <p style="text-align: center; margin-bottom: 2rem;">Find the perfect location for your next production</p>
+                
+                <div class="search-container">
+                    <!-- Filter Panel -->
+                    <div class="filter-panel">
+                        <div class="filter-section">
+                            <h3>Keyword Search</h3>
+                            <input type="text" id="keyword-search" placeholder="Enter keywords...">
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Location Type</h3>
+                            <select id="location-type-filter">
+                                <option value="">All Types</option>
+                                <option value="residential">Residential</option>
+                                <option value="commercial">Commercial</option>
+                                <option value="natural">Natural</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="historical">Historical</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Geographic Location</h3>
+                            <select id="geographic-filter">
+                                <option value="">All Areas</option>
+                                <option value="north-ft-worth">North Ft. Worth</option>
+                                <option value="denton">Denton</option>
+                                <option value="ft-worth">Ft. Worth</option>
+                                <option value="frisco">Frisco</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Property Features</h3>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="pool"> Pool</label>
+                                <label><input type="checkbox" value="ranch"> Ranch</label>
+                                <label><input type="checkbox" value="lake-view"> Lake View</label>
+                                <label><input type="checkbox" value="parking"> Parking</label>
+                                <label><input type="checkbox" value="modern-kitchen"> Modern Kitchen</label>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <button class="btn btn-primary" style="width: 100%;" onclick="applyFilters()">Apply Filters</button>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;" onclick="clearFilters()">Clear All</button>
+                        </div>
+                    </div>
+
+                    <!-- Results Area -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <p>Showing <span id="result-count">0</span> locations</p>
+                            <select id="sort-order">
+                                <option value="relevance">Relevance</option>
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>
+                        </div>
+                        <div class="location-grid" id="search-results">
+                            <!-- Search results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Location Library Page -->
+        <div id="library-page" class="page-content" style="display: none;">
+            <section>
+                <h1 class="section-title">Location Library</h1>
+                <p style="text-align: center; margin-bottom: 3rem;">Browse all categories to find your perfect location</p>
+                
+                <div class="category-grid" id="library-categories">
+                    <!-- Categories will be dynamically loaded -->
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page-content" style="display: none;">
+            <section>
+                <h1 class="section-title">About SGS Locations</h1>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h2>The Premiere Location Service in the Dallas Ft. Worth Area</h2>
+                    <p>Founded in Ft. Worth in 2006, SGS Locations has grown to become the most trusted location service in North and Central Texas. We've expanded our coverage across the region, offering exclusive locations that serve productions from Dallas to Ft. Worth.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Services Specialization</h3>
+                    <ul>
+                        <li>Commercials</li>
+                        <li>Television Series</li>
+                        <li>Feature Films</li>
+                        <li>Still Photography</li>
+                        <li>Fashion Shoots</li>
+                    </ul>
+
+                    <h3 style="margin-top: 2rem;">Our Team</h3>
+                    <p>Our professional staff includes Location Photographers, Location Agents, Permitting Specialists, Web Programmers, and Designers dedicated to serving your production needs.</p>
+
+                    <h3 style="margin-top: 2rem;">Industry Credentials</h3>
+                    <p>We are proud members of the Location Managers Guild International (LMGI) and maintain all required real estate broker licenses in compliance with Texas state requirements.</p>
+
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <h3>Ready to Find Your Perfect Location?</h3>
+                        <button class="btn btn-primary" onclick="showPage('contact')">Contact Us Today</button>
+                        <p style="margin-top: 1rem;">Call: (555) 555-5555</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page-content" style="display: none;">
+            <section>
+                <h1 class="section-title">Contact Us</h1>
+                <p style="text-align: center; margin-bottom: 3rem;">Get in Touch with Our Location Experts</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 8px;">
+                        <h3>Visit Our Office</h3>
+                        <p>SGS Studios Address<br>
+                        City, State ZIP</p>
+                        <button class="btn btn-secondary">Get Directions</button>
+                    </div>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 8px;">
+                        <h3>Call or Email Us</h3>
+                        <p>Main: (555) 555-5555<br>
+                        Email: info@sgslocations.com</p>
+                    </div>
+                    
+                    <div style="background: var(--bg-light); padding: 2rem; border-radius: 8px;">
+                        <h3>Hours of Operation</h3>
+                        <p>Monday-Friday: 9:00 AM - 5:00 PM PST<br>
+                        Saturday: By Appointment<br>
+                        Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <h3 style="margin-bottom: 2rem;">Send us a message</h3>
+                    <form id="contact-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Company/Production Name</label>
+                            <input type="text">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Inquiry Type</label>
+                            <select>
+                                <option>Location Inquiry</option>
+                                <option>I'm a Property Owner</option>
+                                <option>General Question</option>
+                                <option>Permitting Services</option>
+                                <option>Partnership Opportunity</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SGS Locations</h4>
+                <p>Dallas Ft. Worth's premier location service for film, television, and commercial productions.</p>
+                <div style="margin-top: 1rem;">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#search">Search Locations</a>
+                <a href="#library">Location Library</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#" onclick="showPropertyListingForm()">List Your Property</a>
+                <a href="#">Production Guide</a>
+                <a href="#">FAQs</a>
+                <a href="#">Blog</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>SGS Studios Address<br>
+                City, State ZIP<br>
+                Phone: (555) 555-5555<br>
+                Email: info@sgslocations.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SGS Locations. All rights reserved. | Privacy Policy | Terms of Service | LMGI Member</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Welcome Back</h2>
+            <p>Login to access your account</p>
+            
+            <form id="login-form" style="margin-top: 2rem;">
+                <div class="form-group">
+                    <label>Email or Username</label>
+                    <input type="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <label><input type="checkbox"> Remember Me</label>
+                    <a href="#" style="color: var(--accent-color);">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                
+                <p style="text-align: center; margin-top: 2rem;">
+                    Don't have an account? <a href="#" onclick="showSignupModal()" style="color: var(--accent-color);">Sign up here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create Your Account</h2>
+            <p>Join SGS Locations to access exclusive features</p>
+            
+            <form id="signup-form" style="margin-top: 2rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="margin-right: 2rem;">
+                        <input type="radio" name="account-type" value="professional" checked> Production Professional
+                    </label>
+                    <label>
+                        <input type="radio" name="account-type" value="owner"> Property Owner
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Company/Production Name</label>
+                    <input type="text">
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <label>
+                        <input type="checkbox" required> I agree to the Terms of Service and Privacy Policy
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                
+                <p style="text-align: center; margin-top: 2rem;">
+                    Already have an account? <a href="#" onclick="showLoginModal()" style="color: var(--accent-color);">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Property Listing Modal -->
+    <div id="propertyListingModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('propertyListingModal')">&times;</span>
+            <h2>List Your Property on SGS Locations</h2>
+            <p>Join our exclusive network of filming locations</p>
+            
+            <div style="background: var(--bg-light); padding: 1rem; border-radius: 8px; margin: 2rem 0;">
+                <h4>Benefits of Listing with Us:</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Earn income from your property</li>
+                    <li>Professional service & support</li>
+                    <li>Insurance & legal protection</li>
+                    <li>Access to top productions</li>
+                    <li>Full control of your calendar</li>
+                    <li>No listing fees</li>
+                </ul>
+            </div>
+            
+            <form id="property-listing-form">
+                <h3>Step 1: Property Basics</h3>
+                
+                <div class="form-group">
+                    <label>Property Name</label>
+                    <input type="text" required placeholder="e.g., Modern Lake House">
+                </div>
+                
+                <div class="form-group">
+                    <label>Property Type</label>
+                    <select required>
+                        <option value="">Select Type</option>
+                        <option value="residential">Residential</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="estate">Estate</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Street Address</label>
+                    <input type="text" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" value="TX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code</label>
+                        <input type="text" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Property Description</label>
+                    <textarea required placeholder="Describe your property's unique features..."></textarea>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Property Details</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Square Footage</label>
+                        <input type="number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Lot Size (acres)</label>
+                        <input type="number" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Bedrooms</label>
+                        <input type="number">
+                    </div>
+                    <div class="form-group">
+                        <label>Bathrooms</label>
+                        <input type="number" step="0.5">
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Photos & Media</h3>
+                
+                <div class="upload-area" id="photo-upload-area">
+                    <p>📸 Drag and drop photos here or click to upload</p>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">Upload at least 10 high-quality photos</p>
+                    <input type="file" multiple accept="image/*" style="display: none;" id="photo-upload-input">
+                </div>
+                
+                <div id="uploaded-photos" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <!-- Uploaded photos will appear here -->
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">Submit for Review</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for locations and categories
+        const sampleLocations = [
+            { id: 1, name: 'Modern Lake House', type: 'Residential', city: 'Frisco', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%234A90E2" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Modern Lake House</text></svg>' },
+            { id: 2, name: 'Downtown Loft', type: 'Commercial', city: 'Dallas', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%23E74C3C" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Downtown Loft</text></svg>' },
+            { id: 3, name: 'Ranch Estate', type: 'Estate', city: 'Fort Worth', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%232ECC71" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Ranch Estate</text></svg>' },
+            { id: 4, name: 'Historic Mansion', type: 'Historical', city: 'Denton', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%239B59B6" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Historic Mansion</text></svg>' },
+            { id: 5, name: 'Industrial Warehouse', type: 'Industrial', city: 'Dallas', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%2334495E" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Industrial Warehouse</text></svg>' },
+            { id: 6, name: 'Beachfront Property', type: 'Natural', city: 'Lake Lewisville', image: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect fill="%2316A085" width="300" height="200"/><text x="50%" y="50%" text-anchor="middle" font-size="18" fill="white">Beachfront Property</text></svg>' }
+        ];
+
+        const categories = [
+            { name: 'Estates & Luxury Homes', count: 24, color: '%234A90E2' },
+            { name: 'Modern Architecture', count: 18, color: '%23E74C3C' },
+            { name: 'Traditional Homes', count: 32, color: '%232ECC71' },
+            { name: 'Beaches & Coastal', count: 12, color: '%2316A085' },
+            { name: 'Urban & Industrial', count: 15, color: '%2334495E' },
+            { name: 'Historical Properties', count: 8, color: '%239B59B6' },
+            { name: 'Commercial Spaces', count: 20, color: '%23F39C12' },
+            { name: 'Natural Settings', count: 10, color: '%2327AE60' }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeaturedLocations();
+            loadCategories();
+            setupEventListeners();
+        });
+
+        function loadFeaturedLocations() {
+            const container = document.getElementById('featured-locations');
+            const featured = sampleLocations.slice(0, 6);
+            
+            container.innerHTML = featured.map(location => `
+                <div class="location-card">
+                    <img src="${location.image}" alt="${location.name}">
+                    <div class="location-card-content">
+                        <h3>${location.name}</h3>
+                        <span class="location-badge">${location.type}</span>
+                        <p>${location.city}</p>
+                        <button class="btn btn-secondary" onclick="viewLocationDetail(${location.id})">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadCategories() {
+            const homeGrid = document.getElementById('category-grid');
+            const libraryGrid = document.getElementById('library-categories');
+            
+            const categoryHTML = categories.map(cat => `
+                <div class="category-tile" onclick="filterByCategory('${cat.name}')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 200'><rect fill='${cat.color}' width='250' height='200'/></svg>" alt="${cat.name}">
+                    <div class="category-overlay">
+                        <h3>${cat.name}</h3>
+                        <p>${cat.count} Locations</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (homeGrid) homeGrid.innerHTML = categoryHTML.slice(0, 8);
+            if (libraryGrid) libraryGrid.innerHTML = categoryHTML;
+        }
+
+        function setupEventListeners() {
+            // Navigation clicks
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('href').replace('#', '');
+                    showPage(page);
+                });
+            });
+
+            // Form submissions
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('signup-form').addEventListener('submit', handleSignup);
+            document.getElementById('contact-form').addEventListener('submit', handleContactForm);
+            document.getElementById('property-listing-form').addEventListener('submit', handlePropertyListing);
+
+            // Photo upload
+            setupPhotoUpload();
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show requested page
+            const pageElement = document.getElementById(`${pageName}-page`);
+            if (pageElement) {
+                pageElement.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+
+            // Update active nav
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${pageName}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Load page-specific content
+            if (pageName === 'search') {
+                loadSearchResults();
+            }
+        }
+
+        function showLoginModal() {
+            closeModal('signupModal');
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function showSignupModal() {
+            closeModal('loginModal');
+            document.getElementById('signupModal').style.display = 'block';
+        }
+
+        function showPropertyListingForm() {
+            document.getElementById('propertyListingModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented here');
+            closeModal('loginModal');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            alert('Signup functionality would be implemented here');
+            closeModal('signupModal');
+        }
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for your message. We will get back to you soon!');
+            e.target.reset();
+        }
+
+        function handlePropertyListing(e) {
+            e.preventDefault();
+            alert('Thank you for submitting your property! We will review it within 2-3 business days.');
+            closeModal('propertyListingModal');
+        }
+
+        function setupPhotoUpload() {
+            const uploadArea = document.getElementById('photo-upload-area');
+            const uploadInput = document.getElementById('photo-upload-input');
+            const uploadedPhotosContainer = document.getElementById('uploaded-photos');
+
+            uploadArea.addEventListener('click', () => uploadInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragging');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragging');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragging');
+                handleFiles(e.dataTransfer.files);
+            });
+            
+            uploadInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+        }
+
+        function handleFiles(files) {
+            const uploadedPhotosContainer = document.getElementById('uploaded-photos');
+            
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const photoDiv = document.createElement('div');
+                        photoDiv.style.position = 'relative';
+                        photoDiv.innerHTML = `
+                            <img src="${e.target.result}" style="width: 100%; height: 100px; object-fit: cover; border-radius: 4px;">
+                            <button onclick="this.parentElement.remove()" style="position: absolute; top: 5px; right: 5px; background: red; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; cursor: pointer;">&times;</button>
+                        `;
+                        uploadedPhotosContainer.appendChild(photoDiv);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function loadSearchResults() {
+            const resultsContainer = document.getElementById('search-results');
+            const resultCount = document.getElementById('result-count');
+            
+            resultsContainer.innerHTML = sampleLocations.map(location => `
+                <div class="location-card">
+                    <img src="${location.image}" alt="${location.name}">
+                    <div class="location-card-content">
+                        <h3>${location.name}</h3>
+                        <span class="location-badge">${location.type}</span>
+                        <p>${location.city}</p>
+                        <button class="btn btn-secondary" onclick="viewLocationDetail(${location.id})">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            resultCount.textContent = sampleLocations.length;
+        }
+
+        function applyFilters() {
+            // This would implement actual filtering logic
+            alert('Filters applied! In a real implementation, this would filter the results.');
+            loadSearchResults();
+        }
+
+        function clearFilters() {
+            document.getElementById('keyword-search').value = '';
+            document.getElementById('location-type-filter').value = '';
+            document.getElementById('geographic-filter').value = '';
+            document.querySelectorAll('.checkbox-group input').forEach(cb => cb.checked = false);
+            loadSearchResults();
+        }
+
+        function viewLocationDetail(locationId) {
+            alert(`Location detail page for ID ${locationId} would be shown here`);
+        }
+
+        function filterByCategory(categoryName) {
+            showPage('search');
+            // Set the filter to the selected category
+            alert(`Filtering by category: ${categoryName}`);
+        }
+    </script>
+</body>
+</html>
